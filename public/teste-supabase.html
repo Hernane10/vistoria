@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Teste Supabase</title>
+</head>
+<body>
+  <h1>Teste de Conexão Supabase</h1>
+  <button onclick="testar()">Testar</button>
+  <pre id="resultado"></pre>
+
+  <script>
+    async function testar() {
+      const url ='https://tskvzrbvtfypqjuzrdzh.supabase.co/rest/v1/inspections';
+      const key ='sb_publishable_J3ut_dEopFdPCcMYbHjfFA_WweP6pHA';
+      
+      const resultado = document.getElementById('resultado');
+      resultado.textContent = 'Testando...';
+      
+      try {
+        const response = await fetch(url, {
+          headers: { 'apikey': key }
+        });
+        const data = await response.json();
+        resultado.textContent = JSON.stringify(data, null, 2);
+      } catch (error) {
+        resultado.textContent = '❌ Erro: ' + error.message;
+      }
+    }
+  </script>
+</body>
+</html>
