@@ -1072,7 +1072,6 @@ export default function App() {
   const [customModels, setCustomModels] = useState([]);
   const [saveState, setSaveState] = useState("idle");
 
-  const current = inspections?.find((i) => i.id === currentId) || null;
 
   // ============================================
   // REACT QUERY - BUSCAR VISTORIAS
@@ -1100,7 +1099,7 @@ export default function App() {
     },
     staleTime: 1000 * 60 * 5,
   });
-
+  const current = inspections?.find((i) => i.id === currentId) || null;
   // ============================================
   // FUNÇÃO DE UPLOAD PARA SUPABASE
   // ============================================
